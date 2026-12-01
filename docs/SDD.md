@@ -38,7 +38,7 @@
 
 ```
 AcademicOS/
-  index.html  program.html  course.html  settings.html (later)  about.html (later)
+  index.html  program.html  course.html  settings.html  about.html (later)
   css/style.css
   js/  datastore.js  utils.js  years.js  programs.js  courses.js
        assessments.js  grading.js  calculations.js  app.js

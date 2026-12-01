@@ -11,7 +11,15 @@ const Grading = (function () {
 
   function getScale() {
     const scale = DataStore.load().gradingScale;
-    return scale.bands
+    const bands = scale && Array.isArray(scale.bands) ? scale.bands : [
+      { grade: "A", minPercent: 80, gradePoint: 4.0 },
+      { grade: "B+", minPercent: 75, gradePoint: 3.5 },
+      { grade: "B", minPercent: 70, gradePoint: 3.0 },
+      { grade: "C+", minPercent: 65, gradePoint: 2.5 },
+      { grade: "C", minPercent: 60, gradePoint: 2.0 },
+      { grade: "F", minPercent: 0, gradePoint: 0.0 },
+    ];
+    return bands
       .map(function (band) {
         return { grade: band.grade, minPercent: band.minPercent, gradePoint: band.gradePoint };
       })
@@ -76,7 +84,6 @@ const Grading = (function () {
 
   function resetDefaults() {
     const data = DataStore.load();
-    data.gradingScale = DataStore.load().gradingScale; // replaced below with canonical defaults
     const defaults = [
       { grade: "A", minPercent: 80, gradePoint: 4.0 },
       { grade: "B+", minPercent: 75, gradePoint: 3.5 },

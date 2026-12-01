@@ -147,8 +147,9 @@ const Calculations = (function () {
   // Finds the band whose minimum percentage is the highest value not above
   // the final result. The unrounded (cleaned) percentage is used.
   function gradeForPercentage(percent, gradingScale) {
-    if (!isNumber(percent) || !gradingScale || !Array.isArray(gradingScale.bands)) return null;
-    const bands = gradingScale.bands.slice().sort(function (a, b) {
+    const sourceBands = Array.isArray(gradingScale) ? gradingScale : (gradingScale && gradingScale.bands);
+    if (!isNumber(percent) || !Array.isArray(sourceBands)) return null;
+    const bands = sourceBands.slice().sort(function (a, b) {
       return Number(b.minPercent) - Number(a.minPercent);
     });
     return bands.find(function (band) { return percent >= Number(band.minPercent); }) || null;

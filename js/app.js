@@ -54,7 +54,7 @@ const App = (function () {
     DataStore.load(); // makes sure default data exists on first visit
 
     getEl("settings-btn").addEventListener("click", function () {
-      showInfo("Settings", "Profile and grading system settings are coming in a later phase.");
+      window.location.href = "settings.html";
     });
     getEl("about-btn").addEventListener("click", function () {
       showInfo("About Me", "Information about the developer and AcademicOS is coming in a later phase.");

@@ -144,5 +144,67 @@ const Calculations = (function () {
     return { percent: percent, caScore: ca.score, examScore: exam.score, pending: pending };
   }
 
-  return { round, assessmentPercent, caResult, examResult, finalResult };
+  // Finds the band whose minimum percentage is the highest value not above
+  // the final result. The unrounded (cleaned) percentage is used.
+  function gradeForPercentage(percent, gradingScale) {
+    if (!isNumber(percent) || !gradingScale || !Array.isArray(gradingScale.bands)) return null;
+    const bands = gradingScale.bands.slice().sort(function (a, b) {
+      return Number(b.minPercent) - Number(a.minPercent);
+    });
+    return bands.find(function (band) { return percent >= Number(band.minPercent); }) || null;
+  }
+
+  // Full course result: a pending course has no grade or grade point yet.
+  function courseResult(course, assessments, gradingScale) {
+    const final = finalResult(course, assessments);
+    const band = final.percent === null ? null : gradeForPercentage(final.percent, gradingScale);
+    return {
+      percent: final.percent,
+      pending: final.pending,
+      grade: band ? band.grade : null,
+      gradePoint: band ? Number(band.gradePoint) : null,
+    };
+  }
+
+  // GPA over completed courses only. Credits are used only when EVERY
+  // completed course has a positive credit value; otherwise use a plain mean.
+  function gpaForCourses(courses, assessments, gradingScale) {
+    const completed = [];
+    (courses || []).forEach(function (course) {
+      const courseAssessments = (assessments || []).filter(function (item) {
+        return item.courseId === course.id;
+      });
+      const result = courseResult(course, courseAssessments, gradingScale);
+      if (result.gradePoint !== null && isNumber(result.gradePoint)) {
+        completed.push({ gradePoint: result.gradePoint, credits: course.credits });
+      }
+    });
+
+    if (completed.length === 0) {
+      return { gpa: null, courseCount: 0, weighting: "none", pendingCount: (courses || []).length };
+    }
+
+    const creditWeighted = completed.every(function (item) {
+      return isNumber(item.credits) && item.credits > 0;
+    });
+    let value;
+    if (creditWeighted) {
+      const totalCredits = completed.reduce(function (sum, item) { return sum + item.credits; }, 0);
+      value = completed.reduce(function (sum, item) {
+        return sum + item.gradePoint * item.credits;
+      }, 0) / totalCredits;
+    } else {
+      value = completed.reduce(function (sum, item) { return sum + item.gradePoint; }, 0) / completed.length;
+    }
+
+    return {
+      gpa: round(clean(value), 2),
+      courseCount: completed.length,
+      weighting: creditWeighted ? "credit-weighted" : "simple",
+      pendingCount: (courses || []).length - completed.length,
+    };
+  }
+
+  return { round, assessmentPercent, caResult, examResult, finalResult,
+    gradeForPercentage, courseResult, gpaForCourses };
 })();

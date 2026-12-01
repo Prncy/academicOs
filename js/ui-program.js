@@ -30,7 +30,12 @@ const ProgramUI = (function () {
 
     el("stat-years").textContent = stats.yearsCompleted + " / " + stats.totalYears;
     el("stat-courses").textContent = String(stats.totalCourses);
-    el("stat-gpa").textContent = "—"; // real GPA arrives in Phase 9
+    const data = DataStore.load();
+    const years = Years.getForProgram(program.id);
+    const includedYearIds = years.filter(function (year) { return year.includeInGPA; }).map(function (year) { return year.id; });
+    const includedCourses = data.courses.filter(function (course) { return includedYearIds.includes(course.yearId); });
+    const overall = Calculations.gpaForCourses(includedCourses, data.assessments, Grading.getScale());
+    el("stat-gpa").textContent = overall.gpa === null ? "—" : overall.gpa.toFixed(2);
 
     el("progress-fill").style.width = stats.progressPercent + "%";
     el("progress").setAttribute("aria-valuenow", String(stats.progressPercent));
@@ -68,6 +73,9 @@ const ProgramUI = (function () {
   function yearHtml(year, isOpen) {
     const id = Utils.escapeHtml(year.id);
     const courses = Courses.getForYear(year.id);
+    const data = DataStore.load();
+    const yearGpa = Calculations.gpaForCourses(courses, data.assessments, Grading.getScale());
+    const yearGpaText = yearGpa.gpa === null ? "—" : yearGpa.gpa.toFixed(2);
     const coursesLabel = courses.length + (courses.length === 1 ? " Course" : " Courses");
     const status = year.completedOverride === true ? "done"
       : year.completedOverride === false ? "notdone" : "auto";
@@ -85,7 +93,7 @@ const ProgramUI = (function () {
         "<summary>" +
           '<span class="year-title">Year ' + year.yearNumber + "</span>" +
           (Years.isCompleted(year) ? '<span class="badge-done">Completed</span>' : "") +
-          '<span class="year-meta">' + coursesLabel + " · GPA: —</span>" +
+          '<span class="year-meta">' + coursesLabel + " · GPA: " + yearGpaText + "</span>" +
         "</summary>" +
         '<div class="year-body">' +
           '<div class="year-settings">' +

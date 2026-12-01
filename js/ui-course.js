@@ -52,6 +52,9 @@ const CourseUI = (function () {
     el("stat-ca").textContent = ca.score === null ? "—" : fmt(ca.score) + " / " + ca.outOf;
     el("stat-exam").textContent = exam.score === null ? "—" : fmt(exam.score) + " / " + exam.outOf;
     el("stat-final").textContent = final.percent === null ? "—" : fmt(final.percent) + "%";
+    const graded = Calculations.courseResult(course, work, Grading.getScale());
+    el("stat-grade").textContent = graded.grade === null ? "—" : graded.grade;
+    el("stat-gpa").textContent = graded.gradePoint === null ? "—" : fmt(graded.gradePoint);
 
     // Notes explain anything that is missing or looks wrong.
     const notes = el("summary-notes");

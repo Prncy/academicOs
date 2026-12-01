@@ -36,6 +36,13 @@ const HomeUI = (function () {
     const id = Utils.escapeHtml(program.id);
     const years = Programs.getYearCount(program.id);
     const yearsLabel = years + " Academic " + (years === 1 ? "Year" : "Years");
+    const data = DataStore.load();
+    const yearIds = data.years.filter(function (year) {
+      return year.programId === program.id && year.includeInGPA;
+    }).map(function (year) { return year.id; });
+    const courses = data.courses.filter(function (course) { return yearIds.includes(course.yearId); });
+    const gpa = Calculations.gpaForCourses(courses, data.assessments, Grading.getScale());
+    const gpaText = gpa.gpa === null ? "—" : gpa.gpa.toFixed(2);
 
     return (
       '<article class="program-card" data-id="' + id + '">' +
@@ -43,7 +50,7 @@ const HomeUI = (function () {
         '<p class="card-years">' + yearsLabel + "</p>" +
         '<dl class="card-stats">' +
           "<div><dt>Progress</dt><dd>—</dd></div>" +
-          "<div><dt>GPA</dt><dd>—</dd></div>" +
+          "<div><dt>GPA</dt><dd>"+gpaText+"</dd></div>" +
         "</dl>" +
         '<div class="card-actions">' +
           '<a class="btn-primary btn-small" href="program.html?id=' + encodeURIComponent(program.id) + '" aria-label="Open ' + name + '">Open Program</a>' +

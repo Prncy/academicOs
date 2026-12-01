@@ -94,11 +94,11 @@
           </div>
           <div class="stat">
             <dt>Grade</dt>
-            <dd>—</dd>
+            <dd id="stat-grade">—</dd>
           </div>
           <div class="stat">
-            <dt>GPA</dt>
-            <dd>—</dd>
+            <dt>Grade points (GPA)</dt>
+            <dd id="stat-gpa">—</dd>
           </div>
         </dl>
         <ul class="summary-notes" id="summary-notes"></ul>
@@ -322,6 +322,7 @@
 
     <!-- Scripts load in a fixed order: each file may only use files above it. -->
     <script src="js/datastore.js"></script>
+    <script src="js/grading.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/years.js"></script>
     <script src="js/programs.js"></script>

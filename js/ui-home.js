@@ -201,12 +201,41 @@ const HomeUI = (function () {
     }
   }
 
+  /* ---------- Study desk objects ---------- */
+
+  // Desk objects are navigation shortcuts into existing AcademicOS features.
+  // Coming-soon objects explain what is planned without pretending it exists.
+  function setupDeskObjects() {
+    document.querySelectorAll("[data-desk-action]").forEach(function (object) {
+      object.addEventListener("click", function () {
+        const action = object.dataset.deskAction;
+        const library = el("program-library");
+
+        if (action === "courses" || action === "gpa") {
+          library.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (action === "courses") {
+            window.setTimeout(function () { el("program-search").focus({ preventScroll: true }); }, 450);
+          }
+          return;
+        }
+
+        const messages = {
+          calendar: ["Academic calendar", "Your calendar will be a place for semester dates, assessments and deadlines. It is part of a future desk update."],
+          resources: ["Bookshelf", "A home for lecture notes, useful links and learning resources is planned for a future update."],
+          tools: ["Study tools", "The laptop will open a collection of useful academic tools. We're keeping this space ready for them."]
+        };
+        if (messages[action]) App.showInfo(messages[action][0], messages[action][1]);
+      });
+    });
+  }
+
   /* ---------- Wiring ---------- */
 
   function init() {
     renderGreeting();
     renderPrograms();
     setupNameDialog();
+    setupDeskObjects();
 
     el("create-program-btn").addEventListener("click", function () { openProgramForm(); });
     el("new-program-btn").addEventListener("click", function () { openProgramForm(); });

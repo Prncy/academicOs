@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AcademicOS</title>
+  <meta name="theme-color" content="#6f452b">
+  <title>AcademicOS · Your Study Desk</title>
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- ERROR CATCHER (inline on purpose: it still works even if a script file
-       is missing or broken). Script-loading failures and JavaScript errors are
-       shown in the red box at the top of the page instead of being hidden. -->
+  <!-- Keep the startup error catcher so missing scripts never fail silently. -->
   <script>
     (function () {
       var problems = [];
@@ -32,11 +31,8 @@
     })();
   </script>
 </head>
-<body>
-
+<body class="desk-page">
   <pre class="boot-problems" id="boot-problems" role="alert" hidden></pre>
-
-  <!-- Skip link: lets keyboard users jump past the header. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -47,40 +43,90 @@
     </nav>
   </header>
 
-  <main id="main" class="container">
-
-    <!-- Welcome: the greeting text is filled in by ui-home.js. -->
-    <section class="welcome" aria-labelledby="greeting">
-      <h1 id="greeting">Good day 👋</h1>
-      <p class="tagline">Manage your academic journey in one place.</p>
-    </section>
-
-    <!-- Search + new program button -->
-    <div class="search-row">
-      <div class="search">
-        <label class="visually-hidden" for="program-search">Search your programs</label>
-        <input type="search" id="program-search" placeholder="Search your programs...">
+  <main id="main" class="container desk-home">
+    <section class="desk-intro" aria-labelledby="greeting">
+      <div>
+        <p class="desk-eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <h1 id="greeting">Good day 👋</h1>
+        <p class="tagline">A little space to organise a big future.</p>
       </div>
-      <button type="button" class="btn-primary" id="new-program-btn">+ New Program</button>
-    </div>
-
-    <section class="programs" aria-labelledby="programs-heading">
-      <h2 class="visually-hidden" id="programs-heading">Your programs</h2>
-
-      <!-- Program cards are rendered into this grid by ui-home.js. -->
-      <div class="programs-grid" id="programs-grid" hidden></div>
-
-      <!-- Shown when a search matches nothing. -->
-      <p class="no-results" id="no-results" role="status" hidden>No programs match your search.</p>
-
-      <!-- Empty state: shown when the student has no programs. -->
-      <div class="empty-state" id="empty-state">
-        <h2>No programs yet</h2>
-        <p>Create your first academic program to get started.</p>
-        <button type="button" class="btn-primary" id="create-program-btn">+ Create Your First Program</button>
+      <div class="workspace-chip" aria-label="Current workspace">
+        <span class="workspace-chip-icon" aria-hidden="true">⌂</span>
+        <span><small>YOUR WORKSPACE</small><strong>My study desk</strong></span>
+        <span class="workspace-chip-dot" aria-hidden="true"></span>
       </div>
     </section>
 
+    <!-- The desk is the homepage navigation. Each object is its own control,
+         so its artwork and motion can be changed independently in future. -->
+    <section class="study-desk" aria-label="Interactive study desk">
+      <div class="desk-backdrop">
+        <div class="desk-topline"><span>✦ ACADEMICOS</span><span>MAKE TODAY COUNT</span></div>
+
+        <button type="button" class="desk-object object-courses" data-desk-action="courses" aria-label="Open your courses and programs">
+          <span class="object-art notebook-art" aria-hidden="true"><span class="notebook-elastic"></span><span class="notebook-label">MY<br>COURSES</span><span class="notebook-mark">✦</span></span>
+          <span class="object-caption"><strong>Courses</strong><small>Manage your programmes</small></span>
+        </button>
+
+        <button type="button" class="desk-object object-gpa" data-desk-action="gpa" aria-label="View GPA and academic performance">
+          <span class="object-art report-art" aria-hidden="true"><span class="report-ribbon"></span><span class="report-seal">A+</span><span class="report-lines"></span><span class="report-title">ACADEMIC<br>RECORD</span></span>
+          <span class="object-caption"><strong>GPA book</strong><small>Your grades & progress</small></span>
+        </button>
+
+        <button type="button" class="desk-object object-calendar" data-desk-action="calendar" aria-label="Academic calendar, coming soon">
+          <span class="object-art calendar-art" aria-hidden="true"><span class="calendar-top"></span><span class="calendar-month">MAR</span><span class="calendar-date">08</span><span class="calendar-note">✎</span></span>
+          <span class="object-caption"><strong>Calendar</strong><small>Plan your semester</small></span>
+          <span class="coming-tag">COMING SOON</span>
+        </button>
+
+        <button type="button" class="desk-object object-books" data-desk-action="resources" aria-label="Books and resources, coming soon">
+          <span class="object-art books-art" aria-hidden="true"><span class="book book-one">STUDY</span><span class="book book-two">LEARN</span><span class="book book-three">GROW</span></span>
+          <span class="object-caption"><strong>Bookshelf</strong><small>Your learning resources</small></span>
+          <span class="coming-tag">COMING SOON</span>
+        </button>
+
+        <button type="button" class="desk-object object-laptop" data-desk-action="tools" aria-label="Academic tools, coming soon">
+          <span class="object-art laptop-art" aria-hidden="true"><span class="laptop-screen"><span class="screen-spark">✦</span><span>FOCUS<br>ON YOUR<br>FUTURE</span></span><span class="laptop-base"></span></span>
+          <span class="object-caption"><strong>Laptop</strong><small>Your academic tools</small></span>
+          <span class="coming-tag">COMING SOON</span>
+        </button>
+
+        <div class="desk-decoration pencil-cup" aria-hidden="true"><span>✎</span><span>✐</span><span>✏</span></div>
+        <div class="desk-decoration sticky-note" aria-hidden="true"><span>little by little,</span><strong>you get there.</strong><i>♡</i></div>
+        <div class="desk-decoration paperclip" aria-hidden="true">⌁</div>
+        <div class="desk-footer-note"><span>✦</span> YOUR JOURNEY, YOUR PACE <span>✦</span></div>
+      </div>
+      <p class="desk-hint"><span aria-hidden="true">↗</span> Tap an object on the desk to explore</p>
+    </section>
+
+    <section class="program-library" id="program-library" aria-labelledby="programs-heading">
+      <div class="library-heading">
+        <div>
+          <p class="desk-eyebrow">YOUR ACADEMIC JOURNEY</p>
+          <h2 id="programs-heading">My programmes</h2>
+          <p class="library-subtitle">Every programme has its own courses, years and GPA record.</p>
+        </div>
+        <button type="button" class="btn-primary" id="new-program-btn">+ New programme</button>
+      </div>
+
+      <div class="search-row">
+        <div class="search">
+          <label class="visually-hidden" for="program-search">Search your programs</label>
+          <input type="search" id="program-search" placeholder="Search your programmes...">
+        </div>
+      </div>
+
+      <div class="programs" aria-labelledby="programs-heading">
+        <div class="programs-grid" id="programs-grid" hidden></div>
+        <p class="no-results" id="no-results" role="status" hidden>No programmes match your search.</p>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true">📚</div>
+          <h2>Your desk is waiting</h2>
+          <p>Create your first academic programme and start filling its pages.</p>
+          <button type="button" class="btn-primary" id="create-program-btn">+ Create your first programme</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- First-run prompt: asks for the student's name once. -->
@@ -95,46 +141,38 @@
     </form>
   </dialog>
 
-  <!-- Create / Edit program form (one dialog, two modes). "novalidate" lets OUR
-       error messages show instead of the browser's default ones. -->
   <dialog id="program-dialog" aria-labelledby="program-form-title">
     <form id="program-form" class="dialog-body" novalidate>
-      <h2 id="program-form-title">Create a program</h2>
-
+      <h2 id="program-form-title">Create a programme</h2>
       <div class="field">
-        <label for="program-name">Program name</label>
+        <label for="program-name">Programme name</label>
         <input type="text" id="program-name" maxlength="80" autocomplete="off" placeholder="e.g. Bachelor of Computer Science">
         <p class="form-error" id="program-name-error" role="alert" hidden></p>
       </div>
-
       <div class="field" id="years-field">
         <label for="program-years">Number of academic years (1 to 8)</label>
         <input type="number" id="program-years" min="1" max="8" step="1" value="4">
         <p class="form-error" id="program-years-error" role="alert" hidden></p>
       </div>
-
       <p class="form-error" id="program-general-error" role="alert" hidden></p>
-
       <div class="dialog-actions">
         <button type="button" class="btn-secondary" id="program-cancel">Cancel</button>
-        <button type="submit" class="btn-primary" id="program-submit">Create program</button>
+        <button type="submit" class="btn-primary" id="program-submit">Create programme</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Delete confirmation -->
   <dialog id="delete-dialog" aria-labelledby="delete-title">
     <div class="dialog-body">
-      <h2 id="delete-title">Delete this program?</h2>
+      <h2 id="delete-title">Delete this programme?</h2>
       <p><strong id="delete-name"></strong> and all its years, courses and assessments will be permanently deleted. This cannot be undone.</p>
       <div class="dialog-actions">
         <button type="button" class="btn-secondary" id="delete-cancel">Cancel</button>
-        <button type="button" class="btn-danger" id="delete-confirm">Delete program</button>
+        <button type="button" class="btn-danger" id="delete-confirm">Delete programme</button>
       </div>
     </div>
   </dialog>
 
-  <!-- General pop-up for "coming soon" messages. Text is filled in by app.js. -->
   <dialog id="info-dialog" aria-labelledby="info-title">
     <div class="dialog-body">
       <h2 id="info-title"></h2>
@@ -143,7 +181,7 @@
     </div>
   </dialog>
 
-  <!-- Scripts load in a fixed order: each file may only use files above it. -->
+  <!-- Script order matters: each file depends only on files loaded before it. -->
   <script src="js/datastore.js"></script>
   <script src="js/grading.js"></script>
   <script src="js/utils.js"></script>

@@ -19,7 +19,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Shared AcademicOS palette: warm study-desk neutrals + one terracotta accent. */
+  /* Shared AcademicOS palette: warm neutrals + one terracotta accent. */
   --color-paper: #f5eee4;
   --color-side: #f8f0e6;
   --color-surface: #fffaf2;
@@ -637,7 +637,7 @@ dialog::backdrop { background: var(--color-backdrop); }
 
 /* ==========================================================================
    13. Homepage
-   Clean production entry point; the desk illustration is intentionally absent.
+   Clean, production-focused entry point.
    ========================================================================== */
 .home-page { background:var(--color-paper); color:var(--color-ink); }
 .home-container { max-width:1320px; padding:clamp(1.25rem, 3vw, 2.75rem); }
@@ -714,7 +714,7 @@ dialog::backdrop { background: var(--color-backdrop); }
 
 /* ==========================================================================
    14. Course workspace polish
-   Uses the same warm paper, wood and terracotta palette as the study desk.
+   Uses the shared warm paper, wood and terracotta palette.
    ========================================================================== */
 .course-hero {
   margin: 0 0 var(--space-3);

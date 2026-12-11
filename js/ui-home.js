@@ -23,6 +23,8 @@ const HomeUI = (function () {
   function renderGreeting() {
     const name = App.getName();
     const greeting = Utils.getGreeting();
+    const initial = Array.from(String(name).trim())[0] || "?";
+    el("profile-avatar").textContent = initial.toLocaleUpperCase();
     el("greeting").textContent = name ? greeting + ", " + name + " 👋" : greeting + " 👋";
   }
 
@@ -33,6 +35,7 @@ const HomeUI = (function () {
   // goes through Utils.escapeHtml before it enters an HTML string.
   function cardHtml(program) {
     const name = Utils.escapeHtml(program.name);
+    const initial = Utils.escapeHtml(Array.from(String(program.name || "").trim())[0] || "?").toLocaleUpperCase();
     const id = Utils.escapeHtml(program.id);
     const years = Programs.getYearCount(program.id);
     const yearsLabel = years + " Academic " + (years === 1 ? "Year" : "Years");
@@ -47,6 +50,7 @@ const HomeUI = (function () {
 
     return (
       '<article class="program-card" data-id="' + id + '">' +
+        '<div class="program-card-mark" aria-hidden="true">' + initial + "</div>" +
         "<h3>" + name + "</h3>" +
         '<p class="card-years">' + yearsLabel + "</p>" +
         '<dl class="card-stats">' +

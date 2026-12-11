@@ -25,15 +25,18 @@ const DataStore = (function () {
     return {
       schemaVersion: SCHEMA_VERSION,
       profile: { name: "", pictureDataUrl: null },
-      // ASSUMPTION (SRS FR-G2): an "F" band at 0% so every score maps to a grade.
+      // CBU undergraduate percentage bands and grade-point equivalents.
+      // Grade points use CBU's 5-point full-course scale; C and below earn 0.
       gradingScale: {
         bands: [
-          { grade: "A", minPercent: 80, gradePoint: 4.0 },
-          { grade: "B+", minPercent: 75, gradePoint: 3.5 },
-          { grade: "B", minPercent: 70, gradePoint: 3.0 },
-          { grade: "C+", minPercent: 65, gradePoint: 2.5 },
-          { grade: "C", minPercent: 60, gradePoint: 2.0 },
-          { grade: "F", minPercent: 0, gradePoint: 0.0 },
+          { grade: "A+", minPercent: 86, gradePoint: 5.0 },
+          { grade: "A", minPercent: 76, gradePoint: 4.0 },
+          { grade: "B+", minPercent: 68, gradePoint: 3.0 },
+          { grade: "B", minPercent: 62, gradePoint: 2.0 },
+          { grade: "C+", minPercent: 56, gradePoint: 1.0 },
+          { grade: "C", minPercent: 50, gradePoint: 0.0 },
+          { grade: "D+", minPercent: 40, gradePoint: 0.0 },
+          { grade: "D", minPercent: 0, gradePoint: 0.0 },
         ],
       },
       programs: [],
@@ -60,9 +63,37 @@ const DataStore = (function () {
     );
   }
 
-  // Upgrades old saved data to the current shape. Nothing to do on version 1.
-  // Later: if (data.schemaVersion < 2) { ...upgrade...; data.schemaVersion = 2; }
+  // Upgrade known legacy defaults without overwriting a student's custom scale.
   function migrate(data) {
+    const legacyDefault = [
+      { grade: "A", minPercent: 80, gradePoint: 4.0 },
+      { grade: "B+", minPercent: 75, gradePoint: 3.5 },
+      { grade: "B", minPercent: 70, gradePoint: 3.0 },
+      { grade: "C+", minPercent: 65, gradePoint: 2.5 },
+      { grade: "C", minPercent: 60, gradePoint: 2.0 },
+      { grade: "F", minPercent: 0, gradePoint: 0.0 },
+    ];
+    const current = data.gradingScale && data.gradingScale.bands;
+    const isLegacyDefault = Array.isArray(current) && current.length === legacyDefault.length &&
+      legacyDefault.every(function (expected) {
+        return current.some(function (band) {
+          return band.grade === expected.grade && Number(band.minPercent) === expected.minPercent &&
+            Number(band.gradePoint) === expected.gradePoint;
+        });
+      });
+    if (isLegacyDefault) {
+      data.gradingScale.bands = [
+        { grade: "A+", minPercent: 86, gradePoint: 5.0 },
+        { grade: "A", minPercent: 76, gradePoint: 4.0 },
+        { grade: "B+", minPercent: 68, gradePoint: 3.0 },
+        { grade: "B", minPercent: 62, gradePoint: 2.0 },
+        { grade: "C+", minPercent: 56, gradePoint: 1.0 },
+        { grade: "C", minPercent: 50, gradePoint: 0.0 },
+        { grade: "D+", minPercent: 40, gradePoint: 0.0 },
+        { grade: "D", minPercent: 0, gradePoint: 0.0 },
+      ];
+      data._gradingScaleMigratedToCBU = true;
+    }
     return data;
   }
 
@@ -111,7 +142,12 @@ const DataStore = (function () {
     try {
       const parsed = JSON.parse(raw);
       if (!isValidShape(parsed)) throw new Error("Saved data has an unexpected shape.");
-      return migrate(parsed);
+      const migrated = migrate(parsed);
+      if (migrated._gradingScaleMigratedToCBU) {
+        delete migrated._gradingScaleMigratedToCBU;
+        save(migrated);
+      }
+      return migrated;
     } catch (error) {
       console.error("AcademicOS: saved data is corrupted.", error);
       try {

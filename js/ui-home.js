@@ -36,6 +36,7 @@ const HomeUI = (function () {
     const id = Utils.escapeHtml(program.id);
     const years = Programs.getYearCount(program.id);
     const yearsLabel = years + " Academic " + (years === 1 ? "Year" : "Years");
+    const progress = Programs.getStats(program.id).progressPercent;
     const data = DataStore.load();
     const yearIds = data.years.filter(function (year) {
       return year.programId === program.id && year.includeInGPA;
@@ -49,7 +50,7 @@ const HomeUI = (function () {
         "<h3>" + name + "</h3>" +
         '<p class="card-years">' + yearsLabel + "</p>" +
         '<dl class="card-stats">' +
-          "<div><dt>Progress</dt><dd>—</dd></div>" +
+          '<div><dt>Progress</dt><dd>' + progress + '%</dd></div>' +
           "<div><dt>GPA</dt><dd>"+gpaText+"</dd></div>" +
         "</dl>" +
         '<div class="card-actions">' +

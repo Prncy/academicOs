@@ -71,12 +71,12 @@ const CourseUI = (function () {
     }
     if (ca.mode === "weighted") {
       if (ca.totalCount > 0 && ca.weightTotal === 0) {
-        addNote(notes, "No weights entered yet. Add a weight to each assignment and test so the weighted CA can be worked out.");
+        addNote(notes, "No weights entered yet. To add them, select Edit beside each assignment or test below and enter a value in the Weight field. When adding a new item, enter its weight in the same field.");
       } else if (ca.weightTotal > 0 && Math.abs(ca.weightTotal - course.caWeight) > 0.0001) {
         addNote(notes, "Your weights add up to " + fmt(ca.weightTotal) + " but the CA is worth " + course.caWeight + ".");
       }
-      if (ca.ignoredCount > 0) {
-        addNote(notes, ca.ignoredCount + " marked item(s) have no weight and are not counted.");
+      if (ca.ignoredCount > 0 && ca.weightTotal > 0) {
+        addNote(notes, ca.ignoredCount + " marked item(s) have no weight and are not counted. Select Edit beside each one to add its weight.");
       }
     }
   }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">AcademicOS</title>
+  <rect width="64" height="64" rx="15" fill="#6f452b"/>
+  <path d="M13 17.5c7.7-2.5 14.1-1.4 19 3.1v28.2c-4.9-4.5-11.3-5.6-19-3.1V17.5Z" fill="#f4e9d8"/>
+  <path d="M51 17.5c-7.7-2.5-14.1-1.4-19 3.1v28.2c4.9-4.5 11.3-5.6 19-3.1V17.5Z" fill="#e8c9a8"/>
+  <path d="M32 20.6v28.2" fill="none" stroke="#c47b52" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M19 25.5c3.7-.7 7.1.1 9.6 1.7M19 32c3.7-.7 7.1.1 9.6 1.7M45 25.5c-3.7-.7-7.1.1-9.6 1.7M45 32c-3.7-.7-7.1.1-9.6 1.7" fill="none" stroke="#8a6046" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

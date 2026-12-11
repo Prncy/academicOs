@@ -17,85 +17,79 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  color-scheme: light dark;   /* lets the browser theme scrollbars and form controls */
+  color-scheme: light dark;
 
-  /* Surfaces */
-  --color-paper: #ffffff;        /* main canvas */
-  --color-side: #f7f6f9;         /* sidebar, quiet fills */
-  --color-surface: #ffffff;      /* cards */
-  --color-raised: #f1f1f6;       /* hover fills, progress tracks */
-  --color-tile: #eaecfc;         /* lavender highlight tile */
-  /* Text */
-  --color-ink: #1a1c2e;
-  --color-muted: #5b5f73;
-  --color-faint: #6b6f84;
-  /* Lines */
-  --color-line: #e6e6ec;         /* decorative hairlines */
-  --color-border: #8a8da3;       /* input borders (3:1 on white) */
-  /* The one accent */
-  --color-accent: #4f5dcc;
-  --color-accent-hover: #3f4cb5;
+  /* Shared AcademicOS palette: warm study-desk neutrals + one terracotta accent. */
+  --color-paper: #f5eee4;
+  --color-side: #f8f0e6;
+  --color-surface: #fffaf2;
+  --color-raised: #f3e7d8;
+  --color-tile: #f8ecd9;
+  --color-ink: #4a3023;
+  --color-muted: #856b59;
+  --color-faint: #9b806a;
+  --color-line: #e8d9c6;
+  --color-border: #cbb69e;
+  --color-accent: #8b5a39;
+  --color-accent-hover: #70452d;
   --color-on-accent: #ffffff;
-  --color-accent-soft: #eaecfc;
-  --color-accent-ink: #3f4cb5;   /* accent-coloured text on soft fills */
-  /* Status */
-  --color-danger: #b42318;
-  --color-danger-hover: #8f1c12;
+  --color-accent-soft: #f2dfc8;
+  --color-accent-ink: #70452d;
+  --color-danger: #a94f43;
+  --color-danger-hover: #873d34;
   --color-on-danger: #ffffff;
-  --color-danger-soft: #fdecea;
-  --color-backdrop: rgba(26, 28, 46, 0.45);
-  --shadow-sm: 0 1px 2px rgba(26, 28, 46, 0.06);
-  --shadow-md: 0 8px 24px rgba(26, 28, 46, 0.12);
+  --color-danger-soft: #f7e5df;
+  --color-backdrop: rgba(70, 42, 25, 0.48);
+  --shadow-sm: 0 1px 3px rgba(79, 48, 26, 0.07);
+  --shadow-md: 0 10px 28px rgba(79, 48, 26, 0.14);
 
-  /* Card top-bands cycle through these soft tints */
-  --tint-1: #eaecfc;
-  --tint-2: #e1f0f6;
-  --tint-3: #f0e7fa;
-  --tint-4: #e3f3e8;
+  /* Quiet variations of the same warm palette for programme cards. */
+  --tint-1: #f2dfc8;
+  --tint-2: #e4ebe0;
+  --tint-3: #eee2d7;
+  --tint-4: #e8e0d1;
 
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
-
-  /* 4px spacing grid */
-  --space-1: 0.5rem;   /*  8px */
-  --space-2: 1rem;     /* 16px */
-  --space-3: 1.5rem;   /* 24px */
-  --space-4: 2.5rem;   /* 40px */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
   --radius: 12px;
   --radius-sm: 8px;
-  --tap: 44px;         /* minimum touch target on phones */
+  --tap: 44px;
   --sidebar-w: 232px;
 }
 
-/* Dark theme follows the device setting automatically. */
+/* Dark mode keeps the same warm identity instead of switching to indigo. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-paper: #111224;
-    --color-side: #0c0d1c;
-    --color-surface: #181a33;
-    --color-raised: #20234a;
-    --color-tile: #1f2250;
-    --color-ink: #ecedf7;
-    --color-muted: #a9acc4;
-    --color-faint: #9296b0;
-    --color-line: #2a2c4a;
-    --color-border: #6f7396;
-    --color-accent: #8b97ff;
-    --color-accent-hover: #a6afff;
-    --color-on-accent: #0e1030;
-    --color-accent-soft: #232650;
-    --color-accent-ink: #b5bcff;
-    --color-danger: #ff8a80;
-    --color-danger-hover: #ffa8a0;
-    --color-on-danger: #2a0a08;
-    --color-danger-soft: #3a1714;
-    --color-backdrop: rgba(0, 0, 0, 0.65);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
-    --tint-1: #232650;
-    --tint-2: #153240;
-    --tint-3: #2f2147;
-    --tint-4: #17382a;
+    --color-paper: #211a16;
+    --color-side: #1b1512;
+    --color-surface: #2a211b;
+    --color-raised: #382a21;
+    --color-tile: #3b2b20;
+    --color-ink: #f2e8dc;
+    --color-muted: #c6ad98;
+    --color-faint: #a98f7b;
+    --color-line: #49372b;
+    --color-border: #80664f;
+    --color-accent: #d19a70;
+    --color-accent-hover: #e2ad83;
+    --color-on-accent: #281a12;
+    --color-accent-soft: #493222;
+    --color-accent-ink: #e0b18b;
+    --color-danger: #e28b7c;
+    --color-danger-hover: #f0a092;
+    --color-on-danger: #2a100d;
+    --color-danger-soft: #45251f;
+    --color-backdrop: rgba(0, 0, 0, 0.68);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --tint-1: #493222;
+    --tint-2: #29382c;
+    --tint-3: #3b2b28;
+    --tint-4: #383024;
   }
 }
 
@@ -843,4 +837,104 @@ dialog::backdrop { background: var(--color-backdrop); }
 }
 @media (prefers-reduced-motion: reduce) {
   .desk-object { transition:none; }
+}
+
+
+/* ==========================================================================
+   14. Course workspace polish
+   Uses the same warm paper, wood and terracotta palette as the study desk.
+   ========================================================================== */
+.course-hero {
+  margin: 0 0 var(--space-3);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(197, 138, 90, .13), transparent 42%),
+    var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.course-hero .course-code-label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 .65rem;
+  padding: .3rem .65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  letter-spacing: .08em;
+}
+.course-hero .program-title {
+  margin-bottom: .4rem;
+  color: var(--color-ink);
+}
+.course-hero .tagline { max-width: 68ch; }
+.course-hero .course-structure {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  margin: 1rem 0 0;
+  padding: .55rem .8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-side);
+  color: var(--color-muted);
+  font-size: .82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.course-summary { margin-bottom: var(--space-3); }
+.course-summary .section-title { margin-bottom: .85rem; }
+.course-summary .stats { margin: 0; }
+.course-summary .stat {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.course-summary .stat:first-child {
+  border-color: rgba(139, 90, 57, .25);
+  background: var(--color-tile);
+}
+.course-summary .stat dd { color: var(--color-ink); }
+.course-summary .summary-notes {
+  margin: .8rem 0 0;
+  padding: .8rem 1rem .8rem 2rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-side);
+}
+.ca-method {
+  align-items: center;
+  margin: var(--space-3) 0 var(--space-2);
+  padding: .85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.ca-method label { color: var(--color-ink); }
+.ca-method select {
+  min-height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-side);
+  color: var(--color-ink);
+}
+.assessment-section-title { margin: var(--space-3) 0 0; }
+#assessment-panels { margin-top: var(--space-2); }
+.panel { box-shadow: var(--shadow-sm); }
+.panel-header { align-items: center; }
+.assessment-row { padding-block: .85rem; }
+.assessment-meta { line-height: 1.45; }
+.exam-panel { background: var(--color-surface); }
+.exam-panel #exam-details { line-height: 1.65; }
+@media (max-width: 560px) {
+  .course-hero { padding: 1.1rem; border-radius: 14px; }
+  .course-summary .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .course-summary .stat { min-height: 88px; padding: .8rem; }
+  .course-summary .stat dd { font-size: 1.35rem; }
+  .ca-method { align-items: stretch; flex-direction: column; }
+  .ca-method select { width: 100%; }
 }

@@ -72,14 +72,17 @@
 
       <!-- The course: filled in by ui-course.js from the ?id= in the address. -->
       <section id="course-view" aria-labelledby="course-title" hidden>
-        <p class="course-code-label" id="course-code"></p>
-        <h1 id="course-title" class="program-title"></h1>
-        <p class="tagline" id="course-subtitle"></p>
-        <p class="course-structure" id="course-structure"></p>
+        <section class="course-hero" aria-labelledby="course-title">
+          <p class="course-code-label" id="course-code"></p>
+          <h1 id="course-title" class="program-title"></h1>
+          <p class="tagline" id="course-subtitle"></p>
+          <p class="course-structure" id="course-structure"></p>
+        </section>
 
         <!-- Course summary (SRS FR-C3): worked out by calculations.js. -->
-        <h2 class="section-title">Course summary</h2>
-        <dl class="stats">
+        <section class="course-summary" aria-labelledby="course-summary-title">
+          <h2 class="section-title" id="course-summary-title">Course summary</h2>
+          <dl class="stats">
           <div class="stat">
             <dt>Current CA</dt>
             <dd id="stat-ca">—</dd>
@@ -100,11 +103,13 @@
             <dt>Grade points (GPA)</dt>
             <dd id="stat-gpa">—</dd>
           </div>
-        </dl>
-        <ul class="summary-notes" id="summary-notes"></ul>
+          </dl>
+          <ul class="summary-notes" id="summary-notes"></ul>
+        </section>
 
+        <h2 class="section-title assessment-section-title">Continuous assessment</h2>
         <div class="ca-method">
-          <label for="ca-mode">CA method</label>
+          <label for="ca-mode">How should your CA be calculated?</label>
           <select id="ca-mode">
             <option value="pooled">Pooled: all marked work together</option>
             <option value="weighted">

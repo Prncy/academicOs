@@ -12,12 +12,14 @@ const Grading = (function () {
   function getScale() {
     const scale = DataStore.load().gradingScale;
     const bands = scale && Array.isArray(scale.bands) ? scale.bands : [
-      { grade: "A", minPercent: 80, gradePoint: 4.0 },
-      { grade: "B+", minPercent: 75, gradePoint: 3.5 },
-      { grade: "B", minPercent: 70, gradePoint: 3.0 },
-      { grade: "C+", minPercent: 65, gradePoint: 2.5 },
-      { grade: "C", minPercent: 60, gradePoint: 2.0 },
-      { grade: "F", minPercent: 0, gradePoint: 0.0 },
+      { grade: "A+", minPercent: 86, gradePoint: 5.0 },
+      { grade: "A", minPercent: 76, gradePoint: 4.0 },
+      { grade: "B+", minPercent: 68, gradePoint: 3.0 },
+      { grade: "B", minPercent: 62, gradePoint: 2.0 },
+      { grade: "C+", minPercent: 56, gradePoint: 1.0 },
+      { grade: "C", minPercent: 50, gradePoint: 0.0 },
+      { grade: "D+", minPercent: 40, gradePoint: 0.0 },
+      { grade: "D", minPercent: 0, gradePoint: 0.0 },
     ];
     return bands
       .map(function (band) {
@@ -85,12 +87,14 @@ const Grading = (function () {
   function resetDefaults() {
     const data = DataStore.load();
     const defaults = [
-      { grade: "A", minPercent: 80, gradePoint: 4.0 },
-      { grade: "B+", minPercent: 75, gradePoint: 3.5 },
-      { grade: "B", minPercent: 70, gradePoint: 3.0 },
-      { grade: "C+", minPercent: 65, gradePoint: 2.5 },
-      { grade: "C", minPercent: 60, gradePoint: 2.0 },
-      { grade: "F", minPercent: 0, gradePoint: 0.0 },
+      { grade: "A+", minPercent: 86, gradePoint: 5.0 },
+      { grade: "A", minPercent: 76, gradePoint: 4.0 },
+      { grade: "B+", minPercent: 68, gradePoint: 3.0 },
+      { grade: "B", minPercent: 62, gradePoint: 2.0 },
+      { grade: "C+", minPercent: 56, gradePoint: 1.0 },
+      { grade: "C", minPercent: 50, gradePoint: 0.0 },
+      { grade: "D+", minPercent: 40, gradePoint: 0.0 },
+      { grade: "D", minPercent: 0, gradePoint: 0.0 },
     ];
     data.gradingScale = { bands: defaults };
     return DataStore.save(data);

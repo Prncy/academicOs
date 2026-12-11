@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#6f452b">
-  <title>AcademicOS · Your Study Desk</title>
+  <title>AcademicOS · Your Academic Workspace</title>
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Keep the startup error catcher so missing scripts never fail silently. -->
@@ -31,7 +31,7 @@
     })();
   </script>
 </head>
-<body class="desk-page">
+<body class="home-page">
   <pre class="boot-problems" id="boot-problems" role="alert" hidden></pre>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -43,66 +43,19 @@
     </nav>
   </header>
 
-  <main id="main" class="container desk-home">
-    <section class="desk-intro" aria-labelledby="greeting">
+  <main id="main" class="container home-container">
+    <section class="home-intro" aria-labelledby="greeting">
       <div>
-        <p class="desk-eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <p class="home-eyebrow">YOUR ACADEMIC WORKSPACE</p>
         <h1 id="greeting">Good day 👋</h1>
         <p class="tagline">A little space to organise a big future.</p>
       </div>
-      <div class="workspace-chip" aria-label="Current workspace">
-        <span class="workspace-chip-icon" aria-hidden="true">⌂</span>
-        <span><small>YOUR WORKSPACE</small><strong>My study desk</strong></span>
-        <span class="workspace-chip-dot" aria-hidden="true"></span>
-      </div>
-    </section>
-
-    <!-- The desk is the homepage navigation. Each object is its own control,
-         so its artwork and motion can be changed independently in future. -->
-    <section class="study-desk" aria-label="Interactive study desk">
-      <div class="desk-backdrop">
-        <div class="desk-topline"><span>✦ ACADEMICOS</span><span>MAKE TODAY COUNT</span></div>
-
-        <button type="button" class="desk-object object-courses" data-desk-action="courses" aria-label="Open your courses and programs">
-          <span class="object-art notebook-art" aria-hidden="true"><span class="notebook-elastic"></span><span class="notebook-label">MY<br>COURSES</span><span class="notebook-mark">✦</span></span>
-          <span class="object-caption"><strong>Courses</strong><small>Manage your programmes</small></span>
-        </button>
-
-        <button type="button" class="desk-object object-gpa" data-desk-action="gpa" aria-label="View GPA and academic performance">
-          <span class="object-art report-art" aria-hidden="true"><span class="report-ribbon"></span><span class="report-seal">A+</span><span class="report-lines"></span><span class="report-title">ACADEMIC<br>RECORD</span></span>
-          <span class="object-caption"><strong>GPA book</strong><small>Your grades & progress</small></span>
-        </button>
-
-        <button type="button" class="desk-object object-calendar" data-desk-action="calendar" aria-label="Academic calendar, coming soon">
-          <span class="object-art calendar-art" aria-hidden="true"><span class="calendar-top"></span><span class="calendar-month">MAR</span><span class="calendar-date">08</span><span class="calendar-note">✎</span></span>
-          <span class="object-caption"><strong>Calendar</strong><small>Plan your semester</small></span>
-          <span class="coming-tag">COMING SOON</span>
-        </button>
-
-        <button type="button" class="desk-object object-books" data-desk-action="resources" aria-label="Books and resources, coming soon">
-          <span class="object-art books-art" aria-hidden="true"><span class="book book-one">STUDY</span><span class="book book-two">LEARN</span><span class="book book-three">GROW</span></span>
-          <span class="object-caption"><strong>Bookshelf</strong><small>Your learning resources</small></span>
-          <span class="coming-tag">COMING SOON</span>
-        </button>
-
-        <button type="button" class="desk-object object-laptop" data-desk-action="tools" aria-label="Academic tools, coming soon">
-          <span class="object-art laptop-art" aria-hidden="true"><span class="laptop-screen"><span class="screen-spark">✦</span><span>FOCUS<br>ON YOUR<br>FUTURE</span></span><span class="laptop-base"></span></span>
-          <span class="object-caption"><strong>Laptop</strong><small>Your academic tools</small></span>
-          <span class="coming-tag">COMING SOON</span>
-        </button>
-
-        <div class="desk-decoration pencil-cup" aria-hidden="true"><span>✎</span><span>✐</span><span>✏</span></div>
-        <div class="desk-decoration sticky-note" aria-hidden="true"><span>little by little,</span><strong>you get there.</strong><i>♡</i></div>
-        <div class="desk-decoration paperclip" aria-hidden="true">⌁</div>
-        <div class="desk-footer-note"><span>✦</span> YOUR JOURNEY, YOUR PACE <span>✦</span></div>
-      </div>
-      <p class="desk-hint"><span aria-hidden="true">↗</span> Tap an object on the desk to explore</p>
-    </section>
+   </section>
 
     <section class="program-library" id="program-library" aria-labelledby="programs-heading">
       <div class="library-heading">
         <div>
-          <p class="desk-eyebrow">YOUR ACADEMIC JOURNEY</p>
+          <p class="home-eyebrow">YOUR ACADEMIC JOURNEY</p>
           <h2 id="programs-heading">My programmes</h2>
           <p class="library-subtitle">Every programme has its own courses, years and GPA record.</p>
         </div>
@@ -121,8 +74,8 @@
         <p class="no-results" id="no-results" role="status" hidden>No programmes match your search.</p>
         <div class="empty-state" id="empty-state">
           <div class="empty-illustration" aria-hidden="true">📚</div>
-          <h2>Your desk is waiting</h2>
-          <p>Create your first academic programme and start filling its pages.</p>
+          <h2>Your academic space is ready</h2>
+          <p>Create your first academic programme and start organising your studies.</p>
           <button type="button" class="btn-primary" id="create-program-btn">+ Create your first programme</button>
         </div>
       </div>
